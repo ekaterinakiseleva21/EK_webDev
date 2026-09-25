@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Вход в калькулятор</title>
+
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+        font-family: Arial, Helvetica, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #ff758c 100%);
+        color: #222;
+        position: relative;
+      }
+
+      body::before,
+      body::after {
+        content: "";
+        position: absolute;
+        border-radius: 50%;
+        opacity: 0.35;
+        z-index: 0;
+      }
+
+      body::before {
+        width: 320px;
+        height: 320px;
+        background: #ffffff;
+        top: -120px;
+        left: -80px;
+      }
+
+      body::after {
+        width: 420px;
+        height: 420px;
+        background: #ffb6c1;
+        right: -160px;
+        bottom: -180px;
+      }
+
+      .login-card {
+        position: relative;
+        z-index: 1;
+        width: 100%;
+        max-width: 420px;
+        margin: 20px;
+        padding: 42px 38px;
+        border: 1px solid rgba(255, 255, 255, 0.35);
+        border-radius: 24px;
+        background: rgba(255, 255, 255, 0.9);
+        box-shadow: 0 24px 60px rgba(31, 38, 135, 0.35);
+      }
+
+      .icon {
+        width: 72px;
+        height: 72px;
+        margin: 0 auto 22px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border-radius: 20px;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: white;
+        font-size: 34px;
+        box-shadow: 0 10px 25px rgba(102, 126, 234, 0.35);
+      }
+
+      h1 {
+        margin-bottom: 10px;
+        text-align: center;
+        font-size: 30px;
+        font-weight: 700;
+        color: #272a3a;
+      }
+
+      .subtitle {
+        margin-bottom: 30px;
+        text-align: center;
+        font-size: 14px;
+        line-height: 1.5;
+        color: #777b8f;
+      }
+
+      .field {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin-bottom: 20px;
+      }
+
+      label {
+        font-size: 14px;
+        font-weight: 600;
+        color: #44475a;
+      }
+
+      input {
+        width: 100%;
+        padding: 14px 16px;
+        border: 2px solid #e5e7ef;
+        border-radius: 12px;
+        outline: none;
+        background: #f8f9fc;
+        font-size: 16px;
+        color: #292b37;
+        transition: 0.25s;
+      }
+
+      input::placeholder {
+        color: #a7aabc;
+      }
+
+      input:focus {
+        border-color: #6c63ff;
+        background: #ffffff;
+        box-shadow: 0 0 0 4px rgba(108, 99, 255, 0.12);
+      }
+
+      button {
+        width: 100%;
+        margin-top: 8px;
+        padding: 14px;
+        border: none;
+        border-radius: 12px;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: #ffffff;
+        font-size: 16px;
+        font-weight: 700;
+        cursor: pointer;
+        box-shadow: 0 10px 22px rgba(102, 126, 234, 0.35);
+        transition: 0.25s;
+      }
+
+      button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 14px 28px rgba(102, 126, 234, 0.45);
+      }
+
+      button:active {
+        transform: translateY(0);
+        opacity: 0.9;
+      }
+
+      .hint {
+        margin-top: 24px;
+        text-align: center;
+        font-size: 12px;
+        line-height: 1.5;
+        color: #9295a8;
+      }
+
+      @media (max-width: 480px) {
+        .login-card {
+          padding: 34px 24px;
+          border-radius: 20px;
+        }
+
+        h1 {
+          font-size: 26px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <form class="login-card" action="login.php" method="POST">
+      <div class="icon">⌨</div>
+
+      <h1>Вход в калькулятор</h1>
+      <p class="subtitle">Введите логин и пароль, чтобы продолжить работу</p>
+
+      <div class="field">
+        <label for="login">Логин</label>
+        <input
+          id="login"
+          name="login"
+          type="text"
+          placeholder="Введите логин"
+          autocomplete="username"
+          required
+        />
+      </div>
+
+      <div class="field">
+        <label for="pwd">Пароль</label>
+        <input
+          id="pwd"
+          name="pwd"
+          type="password"
+          placeholder="Введите пароль"
+          autocomplete="current-password"
+          required
+        />
+      </div>
+
+      <button type="submit">Войти</button>
+
+      <p class="hint">Данные передаются на страницу login.php методом POST</p>
+    </form>
+  </body>
+</html>
