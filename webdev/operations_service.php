@@ -1,6 +1,5 @@
 <?php
     session_start();
-
     // Проверка может ли пользователь выполнить действие
     if(!isset($_SESSION['name'])) {
         echo("<h2>Вы не вошли в аккаунт! <br /> Через 3 секунды вы будете перенаправлены на страницу логина</h2> <br />");
@@ -31,21 +30,24 @@
     $y = $_REQUEST['y'];
 
     $z = 0;
+    // Провести вычисления 
 
-    // Провести вычисления
-    if($operation === 'plus') {
+    if($operation === 'plus'){
         $z = $x + $y;
     }
-    else if($operation === 'minus') {
-        $z = $x - $y;
-    }
-    else if($operation === 'multiply') {
+    else if($operation === 'multiply'){
         $z = $x * $y;
+    }
+    else {
+        $z = $x - $y;
     }
 
     // Выполнение запроса
+    // Работа по отправке запроса
+    // Сообщаем mysqli какой запрос выполнить 
     $result = $mysqli->prepare($query);
 
+    // Прокидыаю внутрь запроса параметры вместо ?
     $result->bind_param('ssddd', $login, $operation, $x, $y, $z);
     $result->execute();
 
