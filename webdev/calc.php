@@ -42,22 +42,24 @@
       button {
         width: 180px;
         padding: 5px;
-        margin-bottom: 5px;
         background-color: #52ccff;
         border: none;
         border-radius: 5px;
       }
     </style>
     <script>
-      function calculate(operation) {
-        let x = document.getElementById("x").value;
-        let y = document.getElementById("y").value;
+      function calculateSum() {
+        let x = parseFloat(document.getElementById("x").value);
+        let y = parseFloat(document.getElementById("y").value);
+        let z = x + y;
+        document.getElementById("z").value = z;
+      }
 
-        fetch("operations_service.php?operation=" + operation + "&x=" + x + "&y=" + y)
-          .then(response => response.text())
-          .then(result => {
-            document.getElementById("z").value = result;
-          });
+      function calculateMultiply() {
+        let x = parseFloat(document.getElementById("x").value);
+        let y = parseFloat(document.getElementById("y").value);
+        let z = x * y;
+        document.getElementById("z").value = z;
       }
     </script>
   </head>
@@ -72,11 +74,8 @@
       <label for="y">Y</label>
       <input class="number" id="y" />
     </div>
-
-    <button onclick="calculate('plus')">+</button>
-    <button onclick="calculate('minus')">-</button>
-    <button onclick="calculate('multiply')">Умножить</button>
-
+    <button onclick="calculateSum()">+</button>
+    <button onclick="calculateMultiply()">Умножить</button>
     <div class="field">
       <label for="z">Z</label>
       <input id="z" />
